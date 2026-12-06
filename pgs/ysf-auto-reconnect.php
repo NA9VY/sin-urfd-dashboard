@@ -19,19 +19,31 @@ include_once 'header.php';
             <div class="alert alert-info">
 
 	<!-- Star Trek Intro -->
-            <div class="alert alert-info">
-                <strong>Captain's Log, Stardate 97523.4</strong><br><br>
-                We are currently in orbit around the planet Indiana. The crew of the USS Grok continues to be plagued by 
-                the mysterious YSF disconnect phenomenon on the WPSD system. Despite repeated attempts at communication, 
-                the creator of WPSD remains stubbornly uncooperative.<br><br>
-		
-		I have ordered the Chief Engineer and Science Officer to develop a workaround for this persistent issue. 
-                What they have created is not a permanent solution, but it should allow us to maintain 
-                reliable communications with the Southern Indiana Network for the time being.<br><br>
-                These instructions have been prepared for distribution to other Starfleet vessels. 
-                <br>
-		Live long and prosper.
-            </div>
+<div class="alert alert-info">
+    <strong>Reason for this script</strong><br><br>
+    
+	We noticed that when a network drop occurs (either on the WPSD side or the reflector side), YSF 
+	will disconnect and does not automatically reconnect. At that point the WPSD user has to notice 
+	they are disconnected (instead of just assuming no one is talking), open the WPSD dashboard settings, 
+	and manually reconnect to the YSF reflector.<br><br>
+    
+	This was becoming a frequent annoyance for me, especially when using WPSD on a mobile hotspot 
+	where the cellular connection drops as I move around or when I take my phone inside with me. It’s also an issue for anyone managing a 
+	remote repeater that isn’t always easy to access right away.<br><br>
+    
+	With limited support available from the WPSD project for this particular issue, I created this script 
+	as a practical workaround. Please consider it a temporary patch until (hopefully) the WPSD team or others involved on the 
+	YSF side can address the root cause.<br><br>
+    
+	<strong>Note:</strong> This script is written specifically for WPSD and will not work on Pi-Star, 
+	as the underlying commands differ between the two systems. If anyone adapts it for Pi-Star, feel free 
+	to share it back and I’ll add it to the page so others can benefit as well.<br><br>
+    
+	73,<br>
+	Chris<br>
+	NA9VY<br>
+	na9vy@arrl.net
+</div>
 
                 <strong>Smart Behavior:</strong> This script only acts if YSF is an active mode and when you are <strong>completely unlinked</strong>.
                 It will <strong>not</strong> disconnect you if you're currently linked to any YSF reflector or interrup

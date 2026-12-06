@@ -187,11 +187,11 @@ for ($i=0;$i<$Reflector->StationCount();$i++) {
                   </td>
                   <td style="padding:8px; text-align:center; border-right:1px solid #333;">
                      <strong style="color:#0f0; font-size:1.2em;"><?php echo $unique; ?></strong><br>
-                     <small>Unique Callsigns (24h)</small>
+                     <small>Unique Callsigns (12h)</small>
                   </td>
                   <td style="padding:8px; text-align:center;">
                      <strong style="color:#0f0; font-size:1.2em;"><?php echo $heard; ?></strong><br>
-                     <small>Heard Events (24h)</small>
+                     <small>Heard Events (12h)</small>
                   </td>
                </tr>
             </table>

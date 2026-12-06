@@ -40,8 +40,8 @@ $PageOptions['LastHeardPage']['LimitTo']             = 39;                      
 
 $PageOptions['ModuleNames'] = array();                                			// Module nomination
 $PageOptions['ModuleNames']['A']                     = 'SIN All Modes';
-$PageOptions['ModuleNames']['B']                     = 'Chat Room Baker';
-$PageOptions['ModuleNames']['C']                     = 'Chat Room Charlie';
+$PageOptions['ModuleNames']['B']                     = 'Indiana Dstar Room';
+$PageOptions['ModuleNames']['C']                     = 'M17 Room';
 
 
 $PageOptions['MetaDescription']                      = 'URF is a D-Star Reflector System for Ham Radio Operators.';  // Meta Tag Values, usefull for Search Engine

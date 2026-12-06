@@ -180,6 +180,9 @@ if ($CallingHome['Active']) {
 <!--                <li class="navbar-info">NA9VY Dashboard v<?php echo $PageOptions['DashboardVersion']; ?></li> -->
                 <li class="navbar-info"><?php echo $PageOptions['UptimePhrase']; ?>: <?php echo FormatSeconds($Reflector->GetServiceUptime()); ?></li>
 
+		<!-- Original version string (for XLX registry) -->
+			<li class="navbar-info">V#Q<?php echo $Reflector->GetVersion(); ?> - Dashboard
+		    	v<?php echo $PageOptions['DashboardVersion']; ?></li>
 
                 <!-- URFD & TCD Status -->
                 <li class="navbar-info">
@@ -292,9 +295,7 @@ function formatTimeAgo($minutes) {
                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RPi & Network Stats<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for SIN</p>
 
     <!-- Lightning Map -->
-    <li<?php echo ($_GET['show'] == "lightning-map") ? ' class="active"' : ''; ?>>
-        <a href="./index.php?show=lightning-map">⚡ Lightning Map</a>
-    </li>
+		<li<?php echo ($_GET['show'] == "lightning-map") ? ' class="active"' : ''; ?>><a href="https://map.blitzortung.org/#7.89/38.976/-86.367" target="_blank">⚡ Lightning Map</a></li>
 
 		<li<?php echo ($_GET['show'] == "pidashboard") ? ' class="active"' : ''; ?>><a href="https://<?php echo $PageOptions['PiDashboard']; ?>/" target="_blank">Pi Dashboard</a></li>
 	        <li<?php echo ($_GET['show'] == "ysf-auto-reconnect") ? ' class="active"' : ''; ?>><a href="./index.php?show=ysf-auto-reconnect">YSF Auto-Reconnect</a></li>
