@@ -208,11 +208,9 @@ if (file_exists($xmlfile)) {
     $is_stale = $age_seconds > 180;        // ← change to 30 if you want it stricter
 
     $led_class = $is_stale ? 'service-led led-red' : 'service-led led-green';
-    $status_text = $is_stale ? 'STALE' : 'UPDATED';
 
     echo '<li class="navbar-info">XML:
           <span class="' . $led_class . '"></span>
-          <strong>' . $status_text . '</strong>
           </li>';
                 } else {
                     echo '<li class="navbar-info" style="color:#ff8888;">⚠️ xlxd.xml not found</li>';
