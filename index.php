@@ -209,14 +209,10 @@ if (file_exists($xmlfile)) {
 
     $led_class = $is_stale ? 'service-led led-red' : 'service-led led-green';
     $status_text = $is_stale ? 'STALE' : 'UPDATED';
-    $time_str = date('H:i:s', $lastmod);
 
     echo '<li class="navbar-info">XML:
           <span class="' . $led_class . '"></span>
           <strong>' . $status_text . '</strong>
-          <span style="color: ' . ($is_stale ? '#ff4444' : '#44ff88') . '; font-size: 0.85em;">
-              (' . $time_str . ')
-          </span>
           </li>';
                 } else {
                     echo '<li class="navbar-info" style="color:#ff8888;">⚠️ xlxd.xml not found</li>';
