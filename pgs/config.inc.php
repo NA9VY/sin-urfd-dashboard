@@ -29,7 +29,7 @@ $PageOptions['RepeatersPage']['MasqueradeCharacter'] = '*';	        			// Charac
 
 $PageOptions['BrandmeisterTG']                       = '31188';                 // Brandmeister Talkgroup to create links
 $PageOptions['PiDashboard']			     = 'dashboards.na9vy.us';	// Link to the grafana dashboard
-$PageOptions['UptimePhrase']			     = 'Smoke has stayed in box for'; //Use 'Server Uptime' or whatever you want
+$PageOptions['UptimePhrase']			     = 'Smoke Free'; //Use 'Server Uptime' or whatever you want
 
 $PageOptions['PeerPage'] = array();
 $PageOptions['PeerPage']['LimitTo']                  = 99;            			// Number of peers to show
