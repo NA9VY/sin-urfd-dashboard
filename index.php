@@ -177,7 +177,6 @@ if ($CallingHome['Active']) {
 
         <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav navbar-right">
-<!--                <li class="navbar-info">NA9VY Dashboard v<?php echo $PageOptions['DashboardVersion']; ?></li> -->
                 <li class="navbar-info"><?php echo $PageOptions['UptimePhrase']; ?>: <?php echo FormatSeconds($Reflector->GetServiceUptime()); ?></li>
 
 		<!-- Original version string (for XLX registry) -->
@@ -224,60 +223,6 @@ if (file_exists($xmlfile)) {
                 }
                 ?>
 
-<!-- Lightning Status with Auto-Expire + Timer -->
-<?php
-$lightningFile = '/home/pi/lightning_status.txt';
-$expireMinutes = 30; // How long to show the alert
-
-if (file_exists($lightningFile)) {
-    $data = json_decode(file_get_contents($lightningFile), true);
-    
-    if ($data && isset($data['level']) && isset($data['timestamp'])) {
-        
-        // Get last strike time (supports both Unix timestamp and string)
-        $lastTime = is_numeric($data['timestamp']) 
-            ? (int)$data['timestamp'] / 1000 
-            : strtotime($data['timestamp']);
-
-        if ($lastTime > 0) {
-            $minutesAgo = (time() - $lastTime) / 60;
-
-            if ($minutesAgo <= $expireMinutes && $minutesAgo >= 0) {
-                $level = $data['level'];
-                $text = $data['text'] ?? 'Lightning Detected';
-                
-                // Format time ago
-                $timeAgo = formatTimeAgo($minutesAgo);
-
-                // Choose color style
-                $style = match($level) {
-                    'red'    => 'background:#8B0000; color:#ffdddd;',
-                    'yellow' => 'background:#B8860B; color:#ffffcc;',
-                    default  => 'background:#006400; color:#ccffcc;'
-                };
-
-                echo '<span style="' . $style . ' padding:5px 12px; border-radius:6px; font-weight:bold; margin-left:8px;">';
-                echo '⚡ ' . htmlspecialchars($text) . ' <small>(' . $timeAgo . ')</small>';
-                echo '</span>';
-            }
-        }
-    }
-}
-
-// Helper function: Format minutes into "X minutes ago", "1 hour ago", etc.
-function formatTimeAgo($minutes) {
-    if ($minutes < 1) {
-        return 'just now';
-    } elseif ($minutes < 60) {
-        $m = round($minutes);
-        return $m . ($m == 1 ? ' minute' : ' minutes') . ' ago';
-    } else {
-        $hours = round($minutes / 60);
-        return $hours . ($hours == 1 ? ' hour' : ' hours') . ' ago';
-    }
-}
-?>
-
             </ul>
         </div>
     </div>
@@ -293,9 +238,6 @@ function formatTimeAgo($minutes) {
                 <li<?php echo ($_GET['show'] == "modules") ? ' class="active"' : ''; ?>><a href="./index.php?show=modules">Modules List</a></li>
                 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-----------------------<br>
                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RPi & Network Stats<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for SIN</p>
-
-    <!-- Lightning Map -->
-		<li<?php echo ($_GET['show'] == "lightning-map") ? ' class="active"' : ''; ?>><a href="https://map.blitzortung.org/#7.89/38.976/-86.367" target="_blank">⚡ Lightning Map</a></li>
 
 		<li<?php echo ($_GET['show'] == "pidashboard") ? ' class="active"' : ''; ?>><a href="https://<?php echo $PageOptions['PiDashboard']; ?>/" target="_blank">Pi Dashboard</a></li>
 	        <li<?php echo ($_GET['show'] == "ysf-auto-reconnect") ? ' class="active"' : ''; ?>><a href="./index.php?show=ysf-auto-reconnect">YSF Auto-Reconnect</a></li>
@@ -340,9 +282,6 @@ function formatTimeAgo($minutes) {
                     break;
                 case 'ysf-auto-reconnect' :
                     require_once("./pgs/ysf-auto-reconnect.php");
-                    break;
-                case 'lightning-map' :
-                    require_once("./lightning_map.php");
                     break;
                 default :
                     require_once("./pgs/users.php");
