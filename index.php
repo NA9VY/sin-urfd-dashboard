@@ -179,20 +179,17 @@ if ($CallingHome['Active']) {
             <ul class="nav navbar-nav navbar-right">
                 <li class="navbar-info"><?php echo $PageOptions['UptimePhrase']; ?>: <?php echo FormatSeconds($Reflector->GetServiceUptime()); ?></li>
 
-		<!-- Original version string (for XLX registry) -->
-			<li class="navbar-info">V#Q<?php echo $Reflector->GetVersion(); ?> - Dashboard
-		    	v<?php echo $PageOptions['DashboardVersion']; ?></li>
+		<!-- Version string (for XLX registry) -->
+			<li class="navbar-info">V#Q<?php echo $Reflector->GetVersion(); ?></li>
 
                 <!-- URFD & TCD Status -->
                 <li class="navbar-info">
                     URFD: 
                     <span class="service-led <?php echo $urfd_active ? 'led-green' : 'led-red'; ?>"></span>
-                    <strong><?php echo $urfd_active ? 'ACTIVE' : 'INACTIVE'; ?></strong>
                 </li>
                 <li class="navbar-info">
                     TCD: 
                     <span class="service-led <?php echo $tcd_active ? 'led-green' : 'led-red'; ?>"></span>
-                    <strong><?php echo $tcd_active ? 'ACTIVE' : 'INACTIVE'; ?></strong>
                 </li>
 
 <!-- XML File Updated? -->
